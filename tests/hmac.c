@@ -1,3 +1,8 @@
+
+/*
+ * Example values: https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/example-values
+ */
+
 #include "hash.h"
 #include "hmac.h"
 #include "test.h"

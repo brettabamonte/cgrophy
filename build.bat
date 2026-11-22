@@ -45,7 +45,7 @@ if "%tests%"=="true" (
 )
 
 if "%conf%"=="release" (
-    set "arguments=%arguments% /O2"
+    set "arguments=%arguments% /O3"
 ) else if "%conf%"=="debug" (
     set "arguments=%arguments% /Zi"
 )

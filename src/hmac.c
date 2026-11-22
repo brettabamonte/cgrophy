@@ -102,6 +102,13 @@ void hmac_update(CgrophyHmac *obj, u8 *ptr, size_t len)
     hash_function_update(obj->hash_function, ptr, len);
 }
 
+u16 hmac_digest_size(CgrophyHmac *obj)
+{
+    assert(obj);
+
+    return hash_function_digest_size(obj->hash_function->type);
+}
+
 void hmac_final(CgrophyHmac *obj, unsigned char *digest)
 {
     u8 *buf;
