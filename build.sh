@@ -40,7 +40,8 @@ build_tests()
 }
 
 
-usage() {
+usage()
+{
     echo Build Cgrophy from the command line. Requires the appropriate version of clang/gcc to be installed.
     echo
     echo  Available flags:
