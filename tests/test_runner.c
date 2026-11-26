@@ -24,7 +24,7 @@ extern TestSuite sha256_test_suite;
 extern TestSuite hmac_test_suite;
 #endif
 
-int main(int argc, char argv)
+int main(int argc, char **argv)
 {
     (void)argc;
     (void)argv;

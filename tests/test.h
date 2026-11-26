@@ -3,6 +3,7 @@
 #define _TEST_H
 
 #include <assert.h>
+#include <stdio.h>
 
 typedef enum TestResult {
     FAIL,

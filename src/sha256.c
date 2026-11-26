@@ -44,7 +44,7 @@ static const u32 sha256_constants[64] = {
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
 };
 
-Sha256Ctx *new(void);
+CgrophyHashFunc *new(void);
 void sha256_init(CgrophyHashFunc *obj);
 void sha256_update(CgrophyHashFunc *obj, unsigned char *ptr, size_t len);
 void sha256_final(CgrophyHashFunc *obj, unsigned char *digest);
@@ -53,12 +53,12 @@ void sha256_destroy(CgrophyHashFunc *obj);
 static void sha256_transform(u32 *state, const u8 *block);
 static u32 w_t(u32 *block, u8 t);
 
-struct Sha256Ctx {
+typedef struct Sha256Ctx {
     CgrophyHashFunc o;
     u32 count[2];
     u32 state[8];
     u8  buffer[64];
-};
+} Sha256Ctx;
 
 /* Public API */
 const HashFunctionPrototype hash_function_prototype_sha256 = {
@@ -67,7 +67,7 @@ const HashFunctionPrototype hash_function_prototype_sha256 = {
                                                 .digest_size = 32,
                                                };
 
-Sha256Ctx* sha256_new(void)
+CgrophyHashFunc* sha256_new(void)
 {
     Sha256Ctx *new;
     CgrophyHashFuncVTable *vtable;
@@ -94,7 +94,7 @@ Sha256Ctx* sha256_new(void)
     new->o.type = SHA256;
     new->o.vtable = vtable;
 
-    return new;
+    return (CgrophyHashFunc *)new;
 }
 
 void sha256_init(CgrophyHashFunc *obj)

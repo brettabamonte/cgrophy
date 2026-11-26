@@ -4,6 +4,8 @@
 #include "hash.h"
 #include "types.h"
 
+#include <stddef.h>
+
 typedef struct CgrophyHmac CgrophyHmac;
 
 extern CgrophyHmac* hmac_new(void);

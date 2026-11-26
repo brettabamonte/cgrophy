@@ -1,6 +1,7 @@
 #ifndef _HASH_H
 #define _HASH_H
 
+#include "stddef.h"
 #include "types.h"
 
 #include <assert.h>

@@ -34,7 +34,7 @@ S'1(Wt-3 XOR Wt-8 XOR Wt-14 XOR Wt-16) where S is circular left shift and 1 is t
 #define f2_4(b,c,d) (b ^ c ^ d)
 #define f3(b,c,d) ((b & c) | (b & d) | (c & d))
 
-Sha1Ctx *new(void);
+CgrophyHashFunc *new(void);
 void sha1_init(CgrophyHashFunc *obj);
 void sha1_update(CgrophyHashFunc *obj, u8 *ptr, size_t len);
 void sha1_digest(CgrophyHashFunc *obj, u8 *digest);
@@ -57,7 +57,7 @@ const HashFunctionPrototype hash_function_prototype_sha1 = {
 
 /* public api implementation */
 
-Sha1Ctx *sha1_new(void)
+CgrophyHashFunc *sha1_new(void)
 {
     Sha1Ctx *new;
     CgrophyHashFuncVTable *vtable;
@@ -84,7 +84,7 @@ Sha1Ctx *sha1_new(void)
     new->o.type = SHA1;
     new->o.vtable = vtable;
 
-    return new;
+    return (CgrophyHashFunc *)new;
 }
 
 void sha1_init(CgrophyHashFunc *obj)
