@@ -1,2 +1,3 @@
 recursive-include include *.h
-recursive-include lib *.lib
+#recursive-include lib *.lib
+recursive-include lib *.a

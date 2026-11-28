@@ -22,6 +22,7 @@ typedef struct Hmac {
 
 #define HASH_FUNCTION_CNT 2
 
+static int hmac_get_hash_function(const char *name);
 static const char* hash_function_names[HASH_FUNCTION_CNT] = {
     "sha1",
     "sha256"
@@ -90,9 +91,12 @@ static PyObject *Hmac_new(PyTypeObject *type, PyObject *args, PyObject *kwds) {
 
     Hmac *self;
     CgrophyHashFuncType hash_function_type;
-    PyBytesObject *key;
+    char *key;
+    Py_ssize_t key_len;
     char *hash_function_name;
     int hash_function_idx;
+
+    static char *kwlist[] = {"key", "hash_func", NULL};
 
     self = (Hmac *)type->tp_alloc(type, 0);
     if (self != NULL) {
@@ -105,7 +109,7 @@ static PyObject *Hmac_new(PyTypeObject *type, PyObject *args, PyObject *kwds) {
     }
 
     /* get arguments */
-    if (!PyArg_ParseTupleAndKeywords(args, kwds, "Sz", key, hash_function_name))
+    if (!PyArg_ParseTupleAndKeywords(args, kwds, "y#z", kwlist, &key, &key_len, &hash_function_name))
     {
         Py_DECREF(self);
         return NULL;
@@ -120,7 +124,7 @@ static PyObject *Hmac_new(PyTypeObject *type, PyObject *args, PyObject *kwds) {
     hash_function_type = hash_function_types[hash_function_idx];
 
     // todo(brett): key len expects unsigned integer (size_t). Py_ssize_t is a signed integer.
-    hmac_init(self->hmac, (unsigned char *)key, PyBytes_Size(key), hash_function_type);
+    hmac_init(self->hmac, (unsigned char *)key, (size_t)key_len, hash_function_type);
 
     return (PyObject *)self;
 }
@@ -134,7 +138,7 @@ static void Hmac_dealloc(PyObject *op)
 
 static PyMethodDef Hmac_methods[] = {
     { "update", _PyCFunction_CAST(Hmac_update), METH_O, "Expand message being hashed" },
-    { "digest", Hmac_digest, METH_NOARGS, "Finalize hash and get digest of message" },
+    { "digest", _PyCFunction_CAST(Hmac_digest), METH_NOARGS, "Finalize hash and get digest of message" },
     {NULL} /* Sentinel */
 };
 

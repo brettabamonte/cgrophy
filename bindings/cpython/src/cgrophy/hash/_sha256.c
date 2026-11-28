@@ -86,7 +86,7 @@ static void Sha256_dealloc(PyObject *op)
 
 static PyMethodDef Sha256_methods[] = {
     { "update", _PyCFunction_CAST(Sha256_update), METH_O, "Expand message being hashed" },
-    { "digest", Sha256_digest, METH_NOARGS, "Finalize hash and get digest of message" },
+    { "digest", _PyCFunction_CAST(Sha256_digest), METH_NOARGS, "Finalize hash and get digest of message" },
     {NULL} /* Sentinel */
 };
 

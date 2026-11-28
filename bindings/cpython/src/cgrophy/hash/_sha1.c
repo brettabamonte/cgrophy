@@ -86,7 +86,7 @@ static void Sha1_dealloc(PyObject *op)
 
 static PyMethodDef Sha1_methods[] = {
     { "update", _PyCFunction_CAST(Sha1_update), METH_O, "Expand message being hashed" },
-    { "digest", Sha1_digest, METH_NOARGS, "Finalize hash and get digest of message" },
+    { "digest", _PyCFunction_CAST(Sha1_digest), METH_NOARGS, "Finalize hash and get digest of message" },
     {NULL} /* Sentinel */
 };
 

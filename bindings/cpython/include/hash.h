@@ -2,6 +2,7 @@
 #define _HASH_H
 
 #include <assert.h>
+#include <stddef.h>
 
 /* forward decs */
 typedef struct HashFunctionPrototype HashFunctionPrototype;
